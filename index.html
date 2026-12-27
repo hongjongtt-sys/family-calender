@@ -338,6 +338,96 @@ header{background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop
 .crop-btns{display:flex;gap:8px;flex-wrap:wrap}
 .crop-btns .btn-primary{flex:1;min-width:110px}
 
+/* ── 스케줄 | 가계부 탭 ───────────────────────────── */
+.view-tabs{display:flex;gap:4px;padding:4px;margin:0 0 14px;width:max-content;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:999px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+body.has-bg .view-tabs{background:rgba(14,17,26,.62)}
+.vt-btn{display:flex;align-items:center;gap:6px;padding:8px 20px;border:none;border-radius:999px;background:transparent;color:var(--text-muted);font:600 14px 'Pretendard',sans-serif;cursor:pointer;transition:all .15s}
+.vt-btn:hover{color:var(--text)}
+.vt-btn.on{background:linear-gradient(135deg,#4f7dff,#8b6cff);color:#fff;box-shadow:0 3px 14px rgba(120,110,255,.4)}
+.vt-ic{font-size:14px}
+body.v-budget .sched-only,body:not(.v-budget) .budget-only{display:none!important}
+#schedView .two-col{grid-template-columns:1fr 1fr}
+
+/* 요약 */
+.bg-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bg-tile{position:relative;padding:12px 14px;border-radius:var(--radius);background:rgba(255,255,255,.045);border:1px solid var(--border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow);min-width:0}
+body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
+.bg-tile .k{font-size:11.5px;color:var(--text-muted);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.bg-tile .v{font-size:20px;font-weight:700;margin-top:3px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-tile .s{font-size:11px;color:var(--text-dim);margin-top:2px}
+.bg-tile.clickable{cursor:pointer}
+.bg-tile.clickable:hover{border-color:var(--accent)}
+.bg-edit{font-size:10.5px;color:var(--accent);font-weight:600}
+.bg-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden}
+.bg-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#48d9a4,#6f9dff)}
+.bg-bar i.warn{background:linear-gradient(90deg,#ffb86b,#ff6b81)}
+.c-in{color:#5fe0b0}.c-out{color:#ffb86b}
+
+/* 가계부 달력 */
+.bg-grid{min-width:0}
+.bg-grid .cal-cell{min-height:74px}
+.bg-amt-out,.bg-amt-in{display:block;font-size:11.5px;font-weight:700;text-align:right;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:clip;font-variant-numeric:tabular-nums}
+.bg-amt-out{color:#ffb86b}.bg-amt-in{color:#5fe0b0}
+.bg-grid .cal-cell.over .bg-amt-out{color:#ff8a9a}
+.bg-cnt{position:absolute;left:5px;bottom:4px;font-size:9.5px;color:var(--text-dim)}
+
+/* 아래 칸 */
+.bg-cols{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"day cat" "shop cat";gap:16px;margin-top:18px;align-items:start}
+#bgDayPanel{grid-area:day}#bgCatPanel{grid-area:cat}#bgShopPanel{grid-area:shop}
+#bgDayTitle{white-space:nowrap}
+.bg-cols .panel{margin-top:0}
+.bg-type{display:inline-flex;padding:3px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--border);margin-bottom:8px}
+.bg-type button{padding:5px 16px;border:none;border-radius:7px;background:none;color:var(--text-muted);font:600 12.5px 'Pretendard',sans-serif;cursor:pointer}
+.bg-type button.on[data-t=out]{background:rgba(255,184,107,.2);color:#ffc98c}
+.bg-type button.on[data-t=in]{background:rgba(72,217,164,.18);color:#6ee6b9}
+.bg-row{display:flex;gap:6px;align-items:center}
+.bg-amt{flex:0 0 42%;font-weight:700;font-size:14px!important;text-align:right}
+.bg-cats{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.bg-cat{padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:12px;color:var(--text-muted);cursor:pointer;transition:all .12s}
+.bg-cat:hover{border-color:var(--border2);color:var(--text)}
+.bg-cat.on{background:var(--accent-light);border-color:var(--accent);color:#cfe0ff;font-weight:600}
+.bg-actions{justify-content:flex-end}
+.bg-who{flex:1;font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:5px;min-width:0}
+.bg-who .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bg-form.editing{padding:8px;margin:-8px -8px 0;border-radius:10px;background:rgba(111,157,255,.08);box-shadow:inset 0 0 0 1px rgba(111,157,255,.35)}
+#bgDayList{margin-top:12px;border-top:1px solid var(--border);padding-top:6px}
+.bg-item{display:flex;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid var(--border);border-radius:6px;cursor:pointer}
+.bg-item:last-child{border-bottom:none}
+.bg-item:hover{background:var(--surface2)}
+.bg-item.on{background:var(--accent-light)}
+.bg-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.bg-item .cat{font-size:10.5px;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--text-muted);flex-shrink:0}
+.bg-item .memo{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-item .amt{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg-item .del{background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:12px;padding:2px 4px}
+.bg-item .del:hover{color:var(--high)}
+.bg-empty{font-size:12.5px;color:var(--text-dim);text-align:center;padding:12px 0}
+.bg-catrow{margin-bottom:10px}
+.bg-catrow .top{display:flex;justify-content:space-between;font-size:12.5px;gap:6px}
+.bg-catrow .top b{font-weight:700;font-variant-numeric:tabular-nums}
+.bg-catrow .top span.p{color:var(--text-dim);font-size:11px;margin-left:4px}
+.bg-catrow .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:4px;overflow:hidden}
+.bg-catrow .bar i{display:block;height:100%;border-radius:6px}
+.bg-whorow{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted)}
+.bg-whorow span{display:inline-flex;align-items:center;gap:5px}
+.bg-whorow .dot{width:8px;height:8px;border-radius:50%}
+.shop-won{background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:6px;cursor:pointer;font-size:11px;font-weight:700;padding:1px 6px;flex-shrink:0}
+.shop-won:hover{border-color:#ffb86b;color:#ffb86b}
+.bg-hint{font-size:11px;color:var(--text-dim);margin-top:8px;text-align:center}
+
+
+@media (max-width:860px){ #schedView .two-col{grid-template-columns:1fr} .bg-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  .bg-cols{grid-template-columns:1fr;grid-template-areas:"day" "shop" "cat"}
+  .view-tabs{width:100%}
+  .vt-btn{flex:1;justify-content:center}
+  .bg-grid .cal-cell{min-height:58px;padding:4px 2px}
+  .bg-amt-out,.bg-amt-in{font-size:9.5px;letter-spacing:-.3px}
+  .bg-cnt{display:none}
+  .bg-tile .v{font-size:17px}
+  .bg-grid .cal-lunar{display:none}
+}
+
 @media (max-width:640px){
   header{padding:0 12px}
   .wrap{padding:14px 10px 50px}
@@ -379,6 +469,10 @@ header{background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop
 
 <div class="wrap">
   <div id="famPhoto"></div>
+  <div class="view-tabs" id="viewTabs">
+    <button class="vt-btn" data-v="sched" onclick="setView('sched')"><span class="vt-ic">📅</span>스케줄</button>
+    <button class="vt-btn" data-v="budget" onclick="setView('budget')"><span class="vt-ic">💰</span>가계부</button>
+  </div>
   <div class="page-header">
     <div class="cal-nav">
       <button onclick="changeYear(-1)" title="이전 해">«</button>
@@ -390,11 +484,13 @@ header{background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop
       <button class="icon-btn" onclick="openJumpDate()" title="날짜로 바로 이동" style="margin-left:2px">📅</button>
       <input type="date" id="jumpDatePicker" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none" onchange="jumpToDate(this.value)">
     </div>
-    <button class="btn btn-primary" onclick="openEventModal(window.selectedDate)">+ 일정 추가</button>
+    <button class="btn btn-primary sched-only" onclick="openEventModal(window.selectedDate)">+ 일정 추가</button>
+    <button class="btn btn-primary budget-only" onclick="bgQuickAdd()">+ 지출·수입 적기</button>
   </div>
 
   <div class="app-grid">
     <div class="main-col">
+     <div id="schedView">
       <div class="mobile-links mobile-only" id="mobileLinks"></div>
       <div class="filters" id="filterChips"></div>
 
@@ -406,20 +502,6 @@ header{background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop
       </div>
 
       <div class="two-col">
-        <div class="panel">
-          <div class="panel-head">
-            <div class="panel-title" style="font-size:17px">🛒 사야 하는 것</div>
-            <button class="btn btn-ghost btn-sm" onclick="clearCheckedShop()">완료 지우기</button>
-          </div>
-          <div class="panel-body">
-            <div style="display:flex;gap:6px;margin-bottom:10px">
-              <input type="text" class="form-input" id="shopInput" placeholder="살 것을 입력하고 Enter" onkeydown="if(event.key==='Enter')addShopItem()">
-              <button class="btn btn-primary btn-sm" style="white-space:nowrap;flex-shrink:0" onclick="addShopItem()">추가</button>
-            </div>
-            <div id="shopList"></div>
-          </div>
-        </div>
-
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title" style="font-size:17px">✅ 할 일</div>
@@ -436,6 +518,64 @@ header{background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop
           <div class="panel-body" id="memoBlock"></div>
         </div>
       </div>
+     </div>
+
+     <!-- 가계부 -->
+     <div id="budgetView" style="display:none">
+      <div class="bg-sum" id="bgSummary"></div>
+      <div class="cal-scroll-wrap"><div class="cal-grid bg-grid" id="bgGrid"></div></div>
+
+      <div class="bg-cols">
+        <div class="panel" id="bgDayPanel">
+          <div class="panel-head">
+            <div class="panel-title" style="font-size:17px" id="bgDayTitle">오늘</div>
+            <span id="bgDaySum" style="font-size:12px;color:var(--text-muted)"></span>
+          </div>
+          <div class="panel-body">
+            <div class="bg-form" id="bgForm">
+              <div class="bg-type">
+                <button data-t="out" onclick="bgSetType('out')">지출</button>
+                <button data-t="in" onclick="bgSetType('in')">수입</button>
+              </div>
+              <div class="bg-row">
+                <input type="text" inputmode="numeric" class="form-input bg-amt" id="bgAmt" placeholder="금액(원)" oninput="bgAmtInput(this)" onkeydown="if(event.key==='Enter')bgSave()">
+                <input type="text" class="form-input" id="bgMemo" placeholder="내용 (예: 점심, 기저귀)" onkeydown="if(event.key==='Enter')bgSave()">
+              </div>
+              <div class="bg-cats" id="bgCats"></div>
+              <div class="bg-row bg-actions">
+                <span class="bg-who" id="bgWho"></span>
+                <button class="btn btn-ghost btn-sm" id="bgCancelBtn" onclick="bgCancelEdit()" style="display:none">취소</button>
+                <button class="btn btn-primary btn-sm" id="bgSaveBtn" onclick="bgSave()">적기</button>
+              </div>
+            </div>
+            <div id="bgDayList"></div>
+          </div>
+        </div>
+
+        <div class="panel" id="bgCatPanel">
+          <div class="panel-head">
+            <div class="panel-title" style="font-size:17px">📊 분류별 지출</div>
+            <span id="bgCatMonth" style="font-size:12px;color:var(--text-muted)"></span>
+          </div>
+          <div class="panel-body" id="bgCatBody"></div>
+        </div>
+
+        <div class="panel" id="bgShopPanel">
+          <div class="panel-head">
+            <div class="panel-title" style="font-size:17px">🛒 사야 하는 것</div>
+            <button class="btn btn-ghost btn-sm" onclick="clearCheckedShop()">완료 지우기</button>
+          </div>
+          <div class="panel-body">
+            <div style="display:flex;gap:6px;margin-bottom:10px">
+              <input type="text" class="form-input" id="shopInput" placeholder="살 것을 입력하고 Enter" onkeydown="if(event.key==='Enter')addShopItem()">
+              <button class="btn btn-primary btn-sm" style="white-space:nowrap;flex-shrink:0" onclick="addShopItem()">추가</button>
+            </div>
+            <div id="shopList"></div>
+            <div class="bg-hint">샀으면 ₩ 를 눌러 가계부에 바로 적을 수 있어요</div>
+          </div>
+        </div>
+      </div>
+     </div>
     </div>
 
     <div class="sidebar" id="linksSidebar">
@@ -736,6 +876,7 @@ const SHOP_COL = "shoppingItems";
 const LINK_COL = "familyQuickLinks";
 const CFG_COL = "familyConfig";
 const HOLIDAY_COL = "familyHolidays";
+const BUDGET_COL = "familyBudget"; // 가계부 내역 {date,type:'out'|'in',amount,cat,memo,who}
 const PHOTO_COL = "familyPhotos"; // family(가족사진), background(배경), anniversaries(기념일)
 const PRESET_COLORS = ['#2563eb','#dc2626','#16a34a','#d97706','#7c3aed','#0891b2','#db2777','#65a30d'];
 
@@ -743,6 +884,7 @@ window.members=[]; window.events=[];
 window.shopItems=[]; window.quickLinks=[]; window.familyConfig={};
 window.customHolidays={};
 window.familyPhotos={};
+window.budgetItems=[];
 window.memoEditing=false;
 window.todoEditing=false;
 window.lunarCal=new window.KoreanLunarCalendar();
@@ -836,7 +978,12 @@ function startApp(){
     snap.docs.forEach(d=>{ window.familyConfig[d.id]=d.data(); });
     if(!window.memoEditing) renderMemo();
     if(!window.todoEditing) renderTodo();
+    renderBudget();
   });
+  onSnapshot(collection(db,BUDGET_COL), snap=>{
+    window.budgetItems = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderBudget();
+  }, e=>{ console.warn('가계부 불러오기 실패', e); });
   onSnapshot(collection(db,HOLIDAY_COL), snap=>{
     window.customHolidays={};
     snap.docs.forEach(d=>{ window.customHolidays[d.id]=d.data(); });
@@ -1058,6 +1205,7 @@ function renderFilters(){
 
 // ── WHO AM I ─────────────────────────────────────────
 function renderWhoami(){
+  bgRenderWho();
   const el=document.getElementById('whoamiBtn'); if(!el) return;
   const m=memberById(window.currentMember);
   el.innerHTML = m
@@ -1152,6 +1300,7 @@ function renderCalendar(){
   if(rem>0) for(let d=1;d<=7-rem;d++) html+=`<div class="cal-cell other"><div class="cal-date">${d}</div></div>`;
   el.innerHTML=html;
   if(!window.selectedDate) window.selectedDate=today;
+  renderBudget();
 }
 window.selectDate = function(dateStr){
   window.selectedDate=dateStr;
@@ -1549,6 +1698,7 @@ function renderShop(){
     <div class="shop-item">
       <span class="shop-check ${it.done?'on':''}" onclick="toggleShopItem('${it.id}',${!!it.done})">${it.done?'✓':''}</span>
       <span class="shop-name ${it.done?'done':''}">${esc(it.name)}</span>
+      <button class="shop-won" title="가계부에 적기" onclick="bgFromShop('${it.id}')">₩</button>
       <button class="shop-del" onclick="deleteShopItem('${it.id}')">✕</button>
     </div>`).join('');
 }
@@ -1576,6 +1726,217 @@ window.clearCheckedShop = async function(){
   try{ for(const it of done) await deleteDoc(doc(db,SHOP_COL,it.id)); toast('🧹 정리되었습니다'); }
   catch(e){ toast('오류: '+e.message, true); }
 };
+
+// ── 가계부 ───────────────────────────────────────────
+const BG_CATS = {
+  out:['식비','장보기','외식·카페','생활용품','육아','교통·차','의료','교육','문화·여가','경조사·선물','고정비','기타'],
+  in:['월급','부수입','용돈·선물','환급','기타']
+};
+const BG_COLORS=['#ffb86b','#6f9dff','#ff8fb1','#5fe0b0','#b69cff','#56c8e8','#ff6b81','#9ad466','#ffd166','#f49b6c','#8a94a6','#c0c7d4'];
+window.bgType='out'; window.bgCat='식비'; window.bgEditId=null;
+function won(n){ return (Math.round(n)||0).toLocaleString('ko-KR'); }
+function wonShort(n){ return n>=1000000 ? (Math.round(n/10000)).toLocaleString('ko-KR')+'만' : won(n); }
+function bgMonthItems(y,m){ const pre=`${y}-${pad2(m+1)}-`; return window.budgetItems.filter(it=>(it.date||'').startsWith(pre)); }
+function bgBudget(){ const b=window.familyConfig.budget; return b&&b.monthly ? Number(b.monthly)||0 : 0; }
+
+window.setView = function(v){
+  if(v!=='budget') v='sched';
+  document.body.classList.toggle('v-budget', v==='budget');
+  document.querySelectorAll('#viewTabs .vt-btn').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  document.getElementById('schedView').style.display = v==='sched' ? '' : 'none';
+  document.getElementById('budgetView').style.display = v==='budget' ? '' : 'none';
+  localStorage.setItem('fc_tab', v);
+  if(v==='budget') renderBudget();
+};
+
+function renderBudget(){
+  const view=document.getElementById('budgetView');
+  if(!view || view.style.display==='none') return;
+  const y=window.calDate.getFullYear(), m=window.calDate.getMonth();
+  const items=bgMonthItems(y,m);
+  const outs=items.filter(i=>i.type!=='in');
+  const inSum=items.filter(i=>i.type==='in').reduce((a,i)=>a+(i.amount||0),0);
+  const outSum=outs.reduce((a,i)=>a+(i.amount||0),0);
+  const budget=bgBudget();
+  const left=budget-outSum;
+  const today=getTodayStr();
+  const isThisMonth = today.startsWith(`${y}-${pad2(m+1)}-`);
+  const lastDay=new Date(y,m+1,0).getDate();
+  const daysLeft = isThisMonth ? lastDay-Number(today.slice(8))+1 : 0;
+  const pct = budget ? Math.min(100, Math.round(outSum/budget*100)) : 0;
+  const leftSub = !budget ? '예산을 정하면 보여요'
+    : left<0 ? `${won(-left)}원 넘었어요`
+    : isThisMonth ? `남은 ${daysLeft}일, 하루 ${won(Math.floor(left/daysLeft))}원` : `${m+1}월 남은 예산`;
+  document.getElementById('bgSummary').innerHTML=`
+    <div class="bg-tile"><div class="k">들어온 돈</div><div class="v c-in">${won(inSum)}</div><div class="s">${m+1}월 수입</div></div>
+    <div class="bg-tile"><div class="k">쓴 돈</div><div class="v c-out">${won(outSum)}</div><div class="s">${m+1}월 지출 ${outs.length}건</div></div>
+    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 예산 정하기"><div class="k">이달 예산 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v">${budget?won(budget):'—'}</div>
+      ${budget?`<div class="bg-bar"><i class="${pct>=90?'warn':''}" style="width:${pct}%"></i></div><div class="s">${pct}% 썼어요</div>`:'<div class="s">눌러서 한 달 예산 입력</div>'}</div>
+    <div class="bg-tile"><div class="k">남은 돈</div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div><div class="s">${leftSub}</div></div>`;
+
+  // 달력: 날마다 지출(주황)·수입(민트) 합계
+  const byDay={};
+  items.forEach(it=>{ const d=it.date; if(!byDay[d]) byDay[d]={out:0,in:0,n:0}; byDay[d][it.type==='in'?'in':'out']+=it.amount||0; byDay[d].n++; });
+  const first=new Date(y,m,1), sel=window.selectedDate;
+  let html=['일','월','화','수','목','금','토'].map(d=>`<div class="cal-label">${d}</div>`).join('');
+  const prevLast=new Date(y,m,0).getDate();
+  for(let i=first.getDay()-1;i>=0;i--) html+=`<div class="cal-cell other"><div class="cal-date">${prevLast-i}</div></div>`;
+  for(let d=1;d<=lastDay;d++){
+    const key=dk(y,m+1,d), isToday=key===today, wd=new Date(y,m,d).getDay(), hol=holidayName(key);
+    const dateClr = isToday ? '' : (hol||wd===0?'color:var(--high)':wd===6?'color:var(--accent)':'');
+    const b=byDay[key];
+    html+=`<div class="cal-cell ${isToday?'today':''} ${key===sel&&!isToday?'selected':''} ${hol?'holiday':''}" onclick="bgSelectDate('${key}')">
+      <div class="cal-date"><span style="${dateClr}">${d}</span></div>
+      ${b&&b.in?`<span class="bg-amt-in">+${wonShort(b.in)}</span>`:''}
+      ${b&&b.out?`<span class="bg-amt-out">${wonShort(b.out)}</span>`:''}
+      ${b&&b.n>1?`<span class="bg-cnt">${b.n}건</span>`:''}
+    </div>`;
+  }
+  const rem=(first.getDay()+lastDay)%7;
+  if(rem>0) for(let d=1;d<=7-rem;d++) html+=`<div class="cal-cell other"><div class="cal-date">${d}</div></div>`;
+  document.getElementById('bgGrid').innerHTML=html;
+
+  renderBgDay(); renderBgCats(items, outSum);
+}
+
+function renderBgDay(){
+  const key=window.selectedDate||getTodayStr();
+  const [yy,mm,dd]=key.split('-').map(Number);
+  const wd='일월화수목금토'[new Date(yy,mm-1,dd).getDay()];
+  document.getElementById('bgDayTitle').textContent = `${key===getTodayStr()?'오늘, ':''}${mm}월 ${dd}일 ${wd}요일`;
+  const list=window.budgetItems.filter(it=>it.date===key).sort((a,b)=>((a.type==='in')-(b.type==='in')) || ((a.ts||0)-(b.ts||0)));
+  const o=list.filter(i=>i.type!=='in').reduce((a,i)=>a+(i.amount||0),0);
+  const n=list.filter(i=>i.type==='in').reduce((a,i)=>a+(i.amount||0),0);
+  document.getElementById('bgDaySum').innerHTML = (o?`<span class="c-out">${won(o)}원 씀</span>`:'') + (o&&n?' · ':'') + (n?`<span class="c-in">+${won(n)}원</span>`:'');
+  document.getElementById('bgDayList').innerHTML = !list.length ? `<div class="bg-empty">이 날 적은 내역이 없어요</div>` :
+    list.map(it=>{
+      const mb=memberById(it.who);
+      return `<div class="bg-item ${it.id===window.bgEditId?'on':''}" onclick="bgEdit('${it.id}')" title="눌러서 고치기">
+        <span class="dot" style="background:${mb?mb.color:'#5f6878'}" title="${mb?esc(mb.name):''}"></span>
+        <span class="cat">${esc(it.cat||'기타')}</span>
+        <span class="memo">${esc(it.memo||'')}</span>
+        <span class="amt ${it.type==='in'?'c-in':'c-out'}">${it.type==='in'?'+':''}${won(it.amount)}</span>
+        <button class="del" onclick="event.stopPropagation();bgDelete('${it.id}')" title="지우기">✕</button>
+      </div>`; }).join('');
+  bgRenderForm();
+}
+function bgRenderForm(){
+  document.querySelectorAll('#bgForm .bg-type button').forEach(b=>b.classList.toggle('on', b.dataset.t===window.bgType));
+  document.getElementById('bgCats').innerHTML = BG_CATS[window.bgType].map(c=>`<span class="bg-cat ${c===window.bgCat?'on':''}" onclick="bgPickCat('${c}')">${c}</span>`).join('');
+  document.getElementById('bgForm').classList.toggle('editing', !!window.bgEditId);
+  document.getElementById('bgSaveBtn').textContent = window.bgEditId ? '고치기' : '적기';
+  document.getElementById('bgCancelBtn').style.display = window.bgEditId ? '' : 'none';
+  bgRenderWho();
+}
+function bgRenderWho(){
+  const el=document.getElementById('bgWho'); if(!el) return;
+  const mb=memberById(window.currentMember);
+  el.innerHTML = mb ? `<span class="dot" style="background:${mb.color}"></span>${esc(mb.name)} 이름으로 적어요`
+    : `<a href="#" onclick="event.preventDefault();openWhoModal()" style="color:var(--accent)">누가 적는지 고르기</a>`;
+}
+function renderBgCats(items, outSum){
+  const m=window.calDate.getMonth();
+  document.getElementById('bgCatMonth').textContent=`${m+1}월`;
+  const sums={}, whoSum={};
+  items.filter(i=>i.type!=='in').forEach(i=>{
+    const c=i.cat||'기타'; sums[c]=(sums[c]||0)+(i.amount||0);
+    const w=i.who||''; whoSum[w]=(whoSum[w]||0)+(i.amount||0);
+  });
+  const rows=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
+  const el=document.getElementById('bgCatBody');
+  if(!rows.length){ el.innerHTML=`<div class="bg-empty">${m+1}월 지출이 아직 없어요</div>`; return; }
+  const max=rows[0][1];
+  el.innerHTML = rows.map(([c,v])=>{
+    const ci=BG_CATS.out.indexOf(c); const col=BG_COLORS[ci<0?11:ci];
+    return `<div class="bg-catrow"><div class="top"><span>${esc(c)}<span class="p">${Math.round(v/outSum*100)}%</span></span><b>${won(v)}</b></div>
+      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div></div>`; }).join('')
+    + `<div class="bg-whorow">${Object.entries(whoSum).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{ const mb=memberById(id);
+        return `<span><span class="dot" style="background:${mb?mb.color:'#5f6878'}"></span>${mb?esc(mb.name):'모름'} ${won(v)}</span>`; }).join('')}</div>`;
+}
+
+window.bgSelectDate = function(key){
+  window.selectedDate=key;
+  const [y,m]=key.split('-').map(Number);
+  if(y!==window.calDate.getFullYear()||m-1!==window.calDate.getMonth()) window.calDate=new Date(y,m-1,1);
+  if(window.bgEditId) bgCancelEdit();
+  renderCalendar();
+};
+window.bgSetType = function(t){
+  if(t===window.bgType) return;
+  window.bgType=t; window.bgCat=BG_CATS[t][0]; bgRenderForm();
+};
+window.bgPickCat = function(c){ window.bgCat=c; bgRenderForm(); };
+window.bgAmtInput = function(inp){
+  const d=inp.value.replace(/[^0-9]/g,'').replace(/^0+/,'');
+  inp.value = d ? Number(d).toLocaleString('ko-KR') : '';
+};
+function bgFocusForm(){
+  const f=document.getElementById('bgDayPanel');
+  if(f && window.innerWidth<=640) f.scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(()=>document.getElementById('bgAmt')?.focus({preventScroll:true}), 250);
+}
+window.bgQuickAdd = function(){
+  if(window.bgEditId) bgCancelEdit();
+  if(!window.selectedDate) window.selectedDate=getTodayStr();
+  renderBudget(); bgFocusForm();
+};
+// 사야 하는 것 → ₩ 누르면 오늘 날짜 '장보기' 지출로 내용을 채워 줌
+window.bgFromShop = function(id){
+  const it=window.shopItems.find(x=>x.id===id); if(!it) return;
+  if(window.bgEditId) bgCancelEdit();
+  window.selectedDate=getTodayStr(); window.calDate=new Date();
+  window.bgType='out'; window.bgCat='장보기';
+  renderCalendar();
+  document.getElementById('bgMemo').value=it.name||'';
+  bgFocusForm();
+};
+window.bgSave = async function(){
+  const amount=Number(document.getElementById('bgAmt').value.replace(/[^0-9]/g,''));
+  if(!amount){ toast('금액을 입력하세요', true); document.getElementById('bgAmt').focus(); return; }
+  const memo=document.getElementById('bgMemo').value.trim();
+  const data={type:window.bgType, amount, cat:window.bgCat, memo};
+  const btn=document.getElementById('bgSaveBtn'); btn.disabled=true;
+  try{
+    if(window.bgEditId){
+      await updateDoc(doc(db,BUDGET_COL,window.bgEditId), {...data, updatedAt:serverTimestamp()});
+      toast('✏️ 고쳤어요'); bgCancelEdit();
+    } else {
+      const date=window.selectedDate||getTodayStr();
+      await addDoc(collection(db,BUDGET_COL), {...data, date, who:window.currentMember||null, ts:Date.now(), createdAt:serverTimestamp()});
+      toast(`${window.bgType==='in'?'수입':'지출'} ${won(amount)}원을 적었어요`);
+      document.getElementById('bgAmt').value=''; document.getElementById('bgMemo').value='';
+    }
+    document.getElementById('bgAmt').focus({preventScroll:true});
+  }catch(e){ toast('저장 실패: '+e.message, true); }
+  btn.disabled=false;
+};
+window.bgEdit = function(id){
+  const it=window.budgetItems.find(x=>x.id===id); if(!it) return;
+  window.bgEditId=id; window.bgType=it.type==='in'?'in':'out'; window.bgCat=it.cat||BG_CATS[window.bgType][0];
+  document.getElementById('bgAmt').value=won(it.amount);
+  document.getElementById('bgMemo').value=it.memo||'';
+  renderBgDay(); bgFocusForm();
+};
+window.bgCancelEdit = function(){
+  window.bgEditId=null;
+  document.getElementById('bgAmt').value=''; document.getElementById('bgMemo').value='';
+  renderBgDay();
+};
+window.bgDelete = async function(id){
+  const it=window.budgetItems.find(x=>x.id===id); if(!it) return;
+  if(!confirm(`${it.memo||it.cat||''} ${won(it.amount)}원 내역을 지울까요?`)) return;
+  try{ await deleteDoc(doc(db,BUDGET_COL,id)); if(window.bgEditId===id) bgCancelEdit(); toast('지웠어요'); }
+  catch(e){ toast('삭제 실패: '+e.message, true); }
+};
+window.bgSetBudget = async function(){
+  const cur=bgBudget();
+  const v=prompt('한 달 예산(원)을 입력하세요.\n매달 같은 금액으로 계산해요. 0을 넣으면 예산 표시를 끕니다.', cur?String(cur):'');
+  if(v===null) return;
+  const n=Number(String(v).replace(/[^0-9]/g,''))||0;
+  try{ await setDoc(doc(db,CFG_COL,'budget'), {monthly:n, updatedAt:serverTimestamp()}, {merge:true}); toast(n?`이달 예산 ${won(n)}원`:'예산 표시를 껐어요'); }
+  catch(e){ toast('저장 실패: '+e.message, true); }
+};
+setView(localStorage.getItem('fc_tab')||'sched');
 
 // ── FREE MEMO ────────────────────────────────────────
 function parseLine(line){

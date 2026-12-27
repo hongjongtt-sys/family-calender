@@ -429,9 +429,6 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
 .bg-catrow .top span.p{color:var(--text-dim);font-size:11px;margin-left:4px}
 .bg-catrow .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:4px;overflow:hidden}
 .bg-catrow .bar i{display:block;height:100%;border-radius:6px}
-.bg-whorow{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted)}
-.bg-whorow span{display:inline-flex;align-items:center;gap:5px}
-.bg-whorow .dot{width:8px;height:8px;border-radius:50%}
 .shop-won{background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:6px;cursor:pointer;font-size:11px;font-weight:700;padding:1px 6px;flex-shrink:0}
 .shop-won:hover{border-color:#ffb86b;color:#ffb86b}
 .bg-hint{font-size:11px;color:var(--text-dim);margin-top:8px;text-align:center}
@@ -1893,11 +1890,10 @@ function bgRenderWho(){
 function renderBgCats(items, outSum){
   const m=window.calDate.getMonth();
   document.getElementById('bgCatMonth').textContent=`${m+1}월`;
-  const sums={}, whoSum={}, subSums={};
+  const sums={}, subSums={};
   items.filter(i=>i.type!=='in').forEach(i=>{
     const c=i.cat||'기타'; sums[c]=(sums[c]||0)+(i.amount||0);
     const sb=i.sub||'세부 없음'; subSums[c]=subSums[c]||{}; subSums[c][sb]=(subSums[c][sb]||0)+(i.amount||0);
-    const w=i.who||''; whoSum[w]=(whoSum[w]||0)+(i.amount||0);
   });
   const rows=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
   const el=document.getElementById('bgCatBody');
@@ -1908,9 +1904,7 @@ function renderBgCats(items, outSum){
     const ss=Object.entries(subSums[c]||{}).sort((a,b)=>b[1]-a[1]);
     const subLine = (ss.length>1 || (ss.length===1 && ss[0][0]!=='세부 없음')) ? `<div class="sub">${ss.map(([n,a])=>`${esc(n)} ${won(a)}`).join(' · ')}</div>` : '';
     return `<div class="bg-catrow"><div class="top"><span>${esc(c)}<span class="p">${Math.round(v/outSum*100)}%</span></span><b>${won(v)}</b></div>
-      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div>${subLine}</div>`; }).join('')
-    + `<div class="bg-whorow">${Object.entries(whoSum).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{ const mb=memberById(id);
-        return `<span><span class="dot" style="background:${mb?mb.color:'#5f6878'}"></span>${mb?esc(mb.name):'모름'} ${won(v)}</span>`; }).join('')}</div>`;
+      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div>${subLine}</div>`; }).join('');
 }
 
 window.bgSelectDate = function(key){

@@ -387,6 +387,27 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
 .bg-cat:hover{border-color:var(--border2);color:var(--text)}
 .bg-cat.on{background:var(--accent-light);border-color:var(--accent);color:#cfe0ff;font-weight:600}
 .bg-actions{justify-content:flex-end}
+.bg-cat-edit{border-style:dashed;color:var(--accent)}
+.bg-subs{display:flex;flex-wrap:wrap;gap:5px;margin:-2px 0 8px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.035)}
+.bg-sub{padding:3px 9px;border-radius:999px;font-size:11.5px;color:var(--text-muted);cursor:pointer;border:1px solid transparent}
+.bg-sub:hover{color:var(--text)}
+.bg-sub.on{border-color:rgba(111,157,255,.6);color:#cfe0ff;background:rgba(111,157,255,.12)}
+.bg-catrow .sub{font-size:10.5px;color:var(--text-dim);margin-top:3px;line-height:1.4}
+.bg-cm-note{font-size:11.5px;color:var(--text-dim);margin:2px 0 12px;line-height:1.5}
+.bg-cm-cat{padding:10px 0;border-bottom:1px solid var(--border)}
+.bg-cm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.bg-cm-name{padding:7px 10px!important;font-weight:600}
+.bg-cm-btn{width:30px;height:30px;flex-shrink:0;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);cursor:pointer;font-size:12px}
+.bg-cm-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.bg-cm-btn:disabled{opacity:.3;cursor:default}
+.bg-cm-btn.del:hover{border-color:var(--high);color:var(--high)}
+.bg-cm-subs{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0 0 16px;align-items:center}
+.bg-cm-sub{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12px}
+.bg-cm-sub span{cursor:pointer}
+.bg-cm-sub b{font-weight:400;font-size:10px;color:var(--text-dim);cursor:pointer;padding:1px 5px;border-radius:50%}
+.bg-cm-sub b:hover{color:var(--high)}
+.bg-cm-subin{width:96px;padding:4px 9px;border-radius:999px;border:1px dashed var(--border2);background:none;color:var(--text);font:12px 'Pretendard',sans-serif;outline:none}
+.bg-cm-subin:focus{border-color:var(--accent);border-style:solid}
 .bg-who{flex:1;font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:5px;min-width:0}
 .bg-who .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .bg-form.editing{padding:8px;margin:-8px -8px 0;border-radius:10px;background:rgba(111,157,255,.08);box-shadow:inset 0 0 0 1px rgba(111,157,255,.35)}
@@ -542,6 +563,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
                 <input type="text" class="form-input" id="bgMemo" placeholder="내용 (예: 점심, 기저귀)" onkeydown="if(event.key==='Enter')bgSave()">
               </div>
               <div class="bg-cats" id="bgCats"></div>
+              <div class="bg-subs" id="bgSubs" style="display:none"></div>
               <div class="bg-row bg-actions">
                 <span class="bg-who" id="bgWho"></span>
                 <button class="btn btn-ghost btn-sm" id="bgCancelBtn" onclick="bgCancelEdit()" style="display:none">취소</button>
@@ -832,6 +854,27 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
     </div>
     <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:6px">이 기기를 사용하는 사람을 선택하세요</p>
     <div class="who-list" id="whoList"></div>
+  </div>
+</div>
+
+<!-- 가계부 분류 고치기 -->
+<div class="overlay" id="bgCatOverlay" onclick="closeOutside(event,'bgCatOverlay',bgCloseCatModal)">
+  <div class="modal" style="width:540px">
+    <div class="modal-head">
+      <div class="modal-title">분류 고치기</div>
+      <button class="modal-close" onclick="bgCloseCatModal()">✕</button>
+    </div>
+    <div class="bg-type" id="bgCmType"><button data-t="out" onclick="bgCmSetType('out')">지출</button><button data-t="in" onclick="bgCmSetType('in')">수입</button></div>
+    <div class="bg-cm-note">카테고리 이름은 칸에서 바로 고치고, 세부분류는 눌러서 이름을 바꿔요. 이름을 바꾸면 이미 적은 내역도 새 이름으로 바뀌어요. 지운 분류로 적은 내역은 그대로 남아요.</div>
+    <div id="bgCmList"></div>
+    <div class="bg-row" style="margin-top:10px">
+      <input class="form-input" id="bgCmNew" placeholder="새 카테고리 이름" onkeydown="if(event.key==='Enter')bgCmAddCat()">
+      <button class="btn btn-ghost btn-sm" style="white-space:nowrap" onclick="bgCmAddCat()">+ 카테고리</button>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="bgCmReset()">기본 분류로</button>
+      <div style="display:flex;gap:8px"><button class="btn btn-ghost btn-sm" onclick="bgCloseCatModal()">취소</button><button class="btn btn-primary btn-sm" id="bgCmSaveBtn" onclick="bgCmSave()">저장</button></div>
+    </div>
   </div>
 </div>
 
@@ -1728,12 +1771,16 @@ window.clearCheckedShop = async function(){
 };
 
 // ── 가계부 ───────────────────────────────────────────
-const BG_CATS = {
-  out:['식비','장보기','외식·카페','생활용품','육아','교통·차','의료','교육','문화·여가','경조사·선물','고정비','기타'],
-  in:['월급','부수입','용돈·선물','환급','기타']
+const BG_DEFAULT = {
+  out:[['식비',['점심','간식','배달']],['장보기',['마트','온라인','시장']],['외식·카페',['외식','카페']],['생활용품',[]],['육아',['기저귀·분유','옷','장난감','어린이집']],['교통·차',['주유','주차','대중교통','정비']],['의료',['병원','약국']],['교육',[]],['문화·여가',[]],['경조사·선물',[]],['고정비',['관리비','통신비','보험','구독']],['기타',[]]].map(([name,subs])=>({name,subs})),
+  in:[['월급',[]],['부수입',[]],['용돈·선물',[]],['환급',[]],['기타',[]]].map(([name,subs])=>({name,subs}))
 };
+// 우리 집 분류(familyConfig/budget.cats)가 있으면 그것, 없으면 기본 분류
+function bgCats(t){ const b=window.familyConfig.budget; const c=b&&b.cats&&b.cats[t]; return (Array.isArray(c)&&c.length)?c:BG_DEFAULT[t]; }
+function bgCatColor(name){ const i=bgCats('out').findIndex(c=>c.name===name); return i<0?'#8a94a6':BG_COLORS[i%BG_COLORS.length]; }
+window.bgSub='';
 const BG_COLORS=['#ffb86b','#6f9dff','#ff8fb1','#5fe0b0','#b69cff','#56c8e8','#ff6b81','#9ad466','#ffd166','#f49b6c','#8a94a6','#c0c7d4'];
-window.bgType='out'; window.bgCat='식비'; window.bgEditId=null;
+window.bgType='out'; window.bgCat=''; window.bgEditId=null;
 function won(n){ return (Math.round(n)||0).toLocaleString('ko-KR'); }
 function wonShort(n){ return n>=1000000 ? (Math.round(n/10000)).toLocaleString('ko-KR')+'만' : won(n); }
 function bgMonthItems(y,m){ const pre=`${y}-${pad2(m+1)}-`; return window.budgetItems.filter(it=>(it.date||'').startsWith(pre)); }
@@ -1813,7 +1860,7 @@ function renderBgDay(){
       const mb=memberById(it.who);
       return `<div class="bg-item ${it.id===window.bgEditId?'on':''}" onclick="bgEdit('${it.id}')" title="눌러서 고치기">
         <span class="dot" style="background:${mb?mb.color:'#5f6878'}" title="${mb?esc(mb.name):''}"></span>
-        <span class="cat">${esc(it.cat||'기타')}</span>
+        <span class="cat">${esc(it.cat||'기타')}${it.sub?' · '+esc(it.sub):''}</span>
         <span class="memo">${esc(it.memo||'')}</span>
         <span class="amt ${it.type==='in'?'c-in':'c-out'}">${it.type==='in'?'+':''}${won(it.amount)}</span>
         <button class="del" onclick="event.stopPropagation();bgDelete('${it.id}')" title="지우기">✕</button>
@@ -1822,7 +1869,16 @@ function renderBgDay(){
 }
 function bgRenderForm(){
   document.querySelectorAll('#bgForm .bg-type button').forEach(b=>b.classList.toggle('on', b.dataset.t===window.bgType));
-  document.getElementById('bgCats').innerHTML = BG_CATS[window.bgType].map(c=>`<span class="bg-cat ${c===window.bgCat?'on':''}" onclick="bgPickCat('${c}')">${c}</span>`).join('');
+  const cats=bgCats(window.bgType);
+  if(!window.bgCat) window.bgCat=cats[0].name;
+  const curCat=cats.find(c=>c.name===window.bgCat);
+  document.getElementById('bgCats').innerHTML = cats.map((c,i)=>`<span class="bg-cat ${c.name===window.bgCat?'on':''}" onclick="bgPickCat(${i})">${esc(c.name)}</span>`).join('')
+    + (curCat?'':`<span class="bg-cat on">${esc(window.bgCat)}</span>`)
+    + `<span class="bg-cat bg-cat-edit" onclick="bgOpenCatModal()" title="카테고리·세부분류 추가·수정·삭제">✎ 분류 고치기</span>`;
+  const subs=curCat?(curCat.subs||[]):[];
+  const subList = subs.includes(window.bgSub)||!window.bgSub ? subs : subs.concat([window.bgSub]);
+  document.getElementById('bgSubs').innerHTML = subList.length ? subList.map((x,i)=>`<span class="bg-sub ${x===window.bgSub?'on':''}" onclick="bgPickSub(${i})">${esc(x)}</span>`).join('') : '';
+  document.getElementById('bgSubs').style.display = subList.length ? '' : 'none';
   document.getElementById('bgForm').classList.toggle('editing', !!window.bgEditId);
   document.getElementById('bgSaveBtn').textContent = window.bgEditId ? '고치기' : '적기';
   document.getElementById('bgCancelBtn').style.display = window.bgEditId ? '' : 'none';
@@ -1837,9 +1893,10 @@ function bgRenderWho(){
 function renderBgCats(items, outSum){
   const m=window.calDate.getMonth();
   document.getElementById('bgCatMonth').textContent=`${m+1}월`;
-  const sums={}, whoSum={};
+  const sums={}, whoSum={}, subSums={};
   items.filter(i=>i.type!=='in').forEach(i=>{
     const c=i.cat||'기타'; sums[c]=(sums[c]||0)+(i.amount||0);
+    const sb=i.sub||'세부 없음'; subSums[c]=subSums[c]||{}; subSums[c][sb]=(subSums[c][sb]||0)+(i.amount||0);
     const w=i.who||''; whoSum[w]=(whoSum[w]||0)+(i.amount||0);
   });
   const rows=Object.entries(sums).sort((a,b)=>b[1]-a[1]);
@@ -1847,9 +1904,11 @@ function renderBgCats(items, outSum){
   if(!rows.length){ el.innerHTML=`<div class="bg-empty">${m+1}월 지출이 아직 없어요</div>`; return; }
   const max=rows[0][1];
   el.innerHTML = rows.map(([c,v])=>{
-    const ci=BG_CATS.out.indexOf(c); const col=BG_COLORS[ci<0?11:ci];
+    const col=bgCatColor(c);
+    const ss=Object.entries(subSums[c]||{}).sort((a,b)=>b[1]-a[1]);
+    const subLine = (ss.length>1 || (ss.length===1 && ss[0][0]!=='세부 없음')) ? `<div class="sub">${ss.map(([n,a])=>`${esc(n)} ${won(a)}`).join(' · ')}</div>` : '';
     return `<div class="bg-catrow"><div class="top"><span>${esc(c)}<span class="p">${Math.round(v/outSum*100)}%</span></span><b>${won(v)}</b></div>
-      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div></div>`; }).join('')
+      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div>${subLine}</div>`; }).join('')
     + `<div class="bg-whorow">${Object.entries(whoSum).sort((a,b)=>b[1]-a[1]).map(([id,v])=>{ const mb=memberById(id);
         return `<span><span class="dot" style="background:${mb?mb.color:'#5f6878'}"></span>${mb?esc(mb.name):'모름'} ${won(v)}</span>`; }).join('')}</div>`;
 }
@@ -1863,9 +1922,10 @@ window.bgSelectDate = function(key){
 };
 window.bgSetType = function(t){
   if(t===window.bgType) return;
-  window.bgType=t; window.bgCat=BG_CATS[t][0]; bgRenderForm();
+  window.bgType=t; window.bgCat=bgCats(t)[0].name; window.bgSub=''; bgRenderForm();
 };
-window.bgPickCat = function(c){ window.bgCat=c; bgRenderForm(); };
+window.bgPickCat = function(i){ const c=bgCats(window.bgType)[i]; if(!c) return; if(c.name!==window.bgCat) window.bgSub=''; window.bgCat=c.name; bgRenderForm(); };
+window.bgPickSub = function(i){ const n=document.querySelectorAll('#bgSubs .bg-sub')[i]?.textContent||''; window.bgSub = window.bgSub===n ? '' : n; bgRenderForm(); };
 window.bgAmtInput = function(inp){
   const d=inp.value.replace(/[^0-9]/g,'').replace(/^0+/,'');
   inp.value = d ? Number(d).toLocaleString('ko-KR') : '';
@@ -1885,7 +1945,7 @@ window.bgFromShop = function(id){
   const it=window.shopItems.find(x=>x.id===id); if(!it) return;
   if(window.bgEditId) bgCancelEdit();
   window.selectedDate=getTodayStr(); window.calDate=new Date();
-  window.bgType='out'; window.bgCat='장보기';
+  window.bgType='out'; const oc=bgCats('out'); window.bgCat=(oc.find(c=>c.name==='장보기')||oc[0]).name; window.bgSub='';
   renderCalendar();
   document.getElementById('bgMemo').value=it.name||'';
   bgFocusForm();
@@ -1894,7 +1954,7 @@ window.bgSave = async function(){
   const amount=Number(document.getElementById('bgAmt').value.replace(/[^0-9]/g,''));
   if(!amount){ toast('금액을 입력하세요', true); document.getElementById('bgAmt').focus(); return; }
   const memo=document.getElementById('bgMemo').value.trim();
-  const data={type:window.bgType, amount, cat:window.bgCat, memo};
+  const data={type:window.bgType, amount, cat:window.bgCat, sub:window.bgSub||'', memo};
   const btn=document.getElementById('bgSaveBtn'); btn.disabled=true;
   try{
     if(window.bgEditId){
@@ -1912,7 +1972,7 @@ window.bgSave = async function(){
 };
 window.bgEdit = function(id){
   const it=window.budgetItems.find(x=>x.id===id); if(!it) return;
-  window.bgEditId=id; window.bgType=it.type==='in'?'in':'out'; window.bgCat=it.cat||BG_CATS[window.bgType][0];
+  window.bgEditId=id; window.bgType=it.type==='in'?'in':'out'; window.bgCat=it.cat||bgCats(window.bgType)[0].name; window.bgSub=it.sub||'';
   document.getElementById('bgAmt').value=won(it.amount);
   document.getElementById('bgMemo').value=it.memo||'';
   renderBgDay(); bgFocusForm();
@@ -1935,6 +1995,103 @@ window.bgSetBudget = async function(){
   const n=Number(String(v).replace(/[^0-9]/g,''))||0;
   try{ await setDoc(doc(db,CFG_COL,'budget'), {monthly:n, updatedAt:serverTimestamp()}, {merge:true}); toast(n?`이달 예산 ${won(n)}원`:'예산 표시를 껐어요'); }
   catch(e){ toast('저장 실패: '+e.message, true); }
+};
+// ── 가계부 분류 고치기 (카테고리 > 세부분류, 지출·수입 따로) ──
+window.bgCm=null; window.bgCmType='out';
+function bgCmCopy(list){ return list.map(c=>({name:c.name, orig:c.name, subs:(c.subs||[]).map(s=>({name:s, orig:s}))})); }
+window.bgOpenCatModal = function(){
+  window.bgCm={out:bgCmCopy(bgCats('out')), in:bgCmCopy(bgCats('in'))};
+  window.bgCmType=window.bgType; bgCmRender();
+  document.getElementById('bgCatOverlay').classList.add('open');
+};
+window.bgCloseCatModal = function(){ document.getElementById('bgCatOverlay').classList.remove('open'); window.bgCm=null; };
+window.bgCmSetType = function(t){ window.bgCmType=t; bgCmRender(); };
+function bgCmRender(){
+  const t=window.bgCmType, list=window.bgCm[t];
+  document.querySelectorAll('#bgCmType button').forEach(b=>b.classList.toggle('on', b.dataset.t===t));
+  document.getElementById('bgCmList').innerHTML = list.map((c,i)=>`
+    <div class="bg-cm-cat">
+      <div class="bg-row">
+        <span class="bg-cm-dot" style="background:${t==='out'?BG_COLORS[i%BG_COLORS.length]:'#5fe0b0'}"></span>
+        <input class="form-input bg-cm-name" value="${esc(c.name)}" onchange="bgCmRename(${i},this.value)" placeholder="카테고리 이름">
+        <button class="bg-cm-btn" onclick="bgCmMove(${i},-1)" ${i===0?'disabled':''} title="위로">↑</button>
+        <button class="bg-cm-btn" onclick="bgCmMove(${i},1)" ${i===list.length-1?'disabled':''} title="아래로">↓</button>
+        <button class="bg-cm-btn del" onclick="bgCmDelCat(${i})" title="카테고리 지우기">✕</button>
+      </div>
+      <div class="bg-cm-subs">
+        ${c.subs.map((s,j)=>`<span class="bg-cm-sub"><span onclick="bgCmRenameSub(${i},${j})" title="눌러서 이름 바꾸기">${esc(s.name)}</span><b onclick="bgCmDelSub(${i},${j})" title="지우기">✕</b></span>`).join('')}
+        <input class="bg-cm-subin" placeholder="+ 세부분류" onkeydown="if(event.key==='Enter'){event.preventDefault();bgCmAddSub(${i},this)}" onblur="if(this.value.trim())bgCmAddSub(${i},this)">
+      </div>
+    </div>`).join('');
+}
+function bgCmClean(v){ return String(v||'').replace(/\s+/g,' ').trim().slice(0,20); }
+window.bgCmRename = function(i,v){
+  const n=bgCmClean(v), list=window.bgCm[window.bgCmType];
+  if(!n){ toast('이름을 비울 수 없어요', true); bgCmRender(); return; }
+  if(list.some((c,k)=>k!==i&&c.name===n)){ toast('같은 이름이 이미 있어요', true); bgCmRender(); return; }
+  list[i].name=n; bgCmRender();
+};
+window.bgCmMove = function(i,d){ const l=window.bgCm[window.bgCmType]; const j=i+d; if(j<0||j>=l.length) return; [l[i],l[j]]=[l[j],l[i]]; bgCmRender(); };
+window.bgCmDelCat = function(i){
+  const l=window.bgCm[window.bgCmType];
+  if(l.length<=1){ toast('카테고리는 하나 이상 있어야 해요', true); return; }
+  if(!confirm(`'${l[i].name}' 카테고리를 지울까요?\n이미 적은 내역은 지워지지 않고 이 이름 그대로 남아요.`)) return;
+  l.splice(i,1); bgCmRender();
+};
+window.bgCmAddCat = function(){
+  const inp=document.getElementById('bgCmNew'); const n=bgCmClean(inp.value); const l=window.bgCm[window.bgCmType];
+  if(!n) return;
+  if(l.some(c=>c.name===n)){ toast('같은 이름이 이미 있어요', true); return; }
+  l.push({name:n, orig:null, subs:[]}); inp.value=''; bgCmRender();
+  setTimeout(()=>{ const el=document.getElementById('bgCmList'); el.lastElementChild?.scrollIntoView({block:'nearest'}); },30);
+};
+window.bgCmAddSub = function(i,inp){
+  const n=bgCmClean(inp.value); const c=window.bgCm[window.bgCmType][i];
+  if(!n) return;
+  if(c.subs.some(s=>s.name===n)){ inp.value=''; toast('같은 세부분류가 이미 있어요', true); return; }
+  inp.value=''; c.subs.push({name:n, orig:null}); bgCmRender();
+  setTimeout(()=>document.querySelectorAll('#bgCmList .bg-cm-subin')[i]?.focus(),20);
+};
+window.bgCmRenameSub = function(i,j){
+  const c=window.bgCm[window.bgCmType][i], s=c.subs[j];
+  const v=prompt('세부분류 이름', s.name); if(v===null) return;
+  const n=bgCmClean(v); if(!n) return;
+  if(c.subs.some((x,k)=>k!==j&&x.name===n)){ toast('같은 세부분류가 이미 있어요', true); return; }
+  s.name=n; bgCmRender();
+};
+window.bgCmDelSub = function(i,j){ window.bgCm[window.bgCmType][i].subs.splice(j,1); bgCmRender(); };
+window.bgCmReset = function(){
+  if(!confirm(`${window.bgCmType==='out'?'지출':'수입'} 분류를 기본 분류로 되돌릴까요? (저장을 눌러야 바뀌어요)`)) return;
+  window.bgCm[window.bgCmType]=bgCmCopy(BG_DEFAULT[window.bgCmType]).map(c=>({...c, orig:null, subs:c.subs.map(s=>({...s,orig:null}))}));
+  bgCmRender();
+};
+window.bgCmSave = async function(){
+  const cm=window.bgCm; if(!cm) return;
+  const cats={}, jobs=[];
+  for(const t of ['out','in']){
+    cats[t]=cm[t].map(c=>({name:c.name, subs:c.subs.map(s=>s.name)}));
+    // 이름을 바꾼 카테고리·세부분류는 이미 적은 내역도 새 이름으로
+    const catMap={}, subMap={};
+    cm[t].forEach(c=>{
+      if(!c.orig) return;
+      if(c.orig!==c.name) catMap[c.orig]=c.name;
+      c.subs.forEach(s=>{ if(s.orig && s.orig!==s.name) subMap[c.orig+'\u0001'+s.orig]=s.name; });
+    });
+    window.budgetItems.filter(it=>(it.type==='in'?'in':'out')===t).forEach(it=>{
+      const nc=catMap[it.cat], ns=it.sub?subMap[it.cat+'\u0001'+it.sub]:undefined;
+      if(nc||ns){ const u={}; if(nc) u.cat=nc; if(ns) u.sub=ns; jobs.push([it.id,u]); }
+    });
+  }
+  const btn=document.getElementById('bgCmSaveBtn'); btn.disabled=true;
+  try{
+    await setDoc(doc(db,CFG_COL,'budget'), {cats, updatedAt:serverTimestamp()}, {merge:true});
+    for(const [id,u] of jobs) await updateDoc(doc(db,BUDGET_COL,id), u);
+    const cur=bgCats(window.bgType);
+    if(!cur.some(c=>c.name===window.bgCat)){ window.bgCat=cur[0].name; window.bgSub=''; }
+    bgCloseCatModal(); renderBudget();
+    toast(jobs.length?`분류를 저장했어요 (내역 ${jobs.length}건 이름도 바꿈)`:'분류를 저장했어요');
+  }catch(e){ toast('저장 실패: '+e.message, true); }
+  btn.disabled=false;
 };
 setView(localStorage.getItem('fc_tab')||'sched');
 

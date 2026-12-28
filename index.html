@@ -596,7 +596,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
           </div>
           <div class="panel-body">
             <div class="bg-form" id="bgForm">
-              <div class="bg-type">
+              <div class="bg-type" id="bgTypeSw" style="display:none">
                 <button data-t="out" onclick="bgSetType('out')">지출</button>
                 <button data-t="in" onclick="bgSetType('in')">수입</button>
               </div>
@@ -1859,14 +1859,14 @@ function renderBudget(){
   const outSum=outs.reduce((a,i)=>a+(i.amount||0),0);
   const fixedSum=outs.filter(i=>bgIsFixed(i.cat)).reduce((a,i)=>a+(i.amount||0),0);
   const budget=bgBudget();
-  const left=budget-outSum;
   const today=getTodayStr();
   const isThisMonth = today.startsWith(`${y}-${pad2(m+1)}-`);
   const isFuture = `${y}-${pad2(m+1)}` > today.slice(0,7);
   const lastDay=new Date(y,m+1,0).getDate();
   const todayD=Number(today.slice(8));
   const daysLeft = isThisMonth ? lastDay-todayD+1 : 0;
-  const pct = budget ? Math.min(100, Math.round(outSum/budget*100)) : 0;
+  const living=outSum-fixedSum, left=budget-living;
+  const pct = budget ? Math.min(100, Math.round(living/budget*100)) : 0;
   // 지난달 같은 날짜까지와 비교 (이번 달이면 오늘 날짜까지, 지난 달이면 한 달 전체)
   const pm=new Date(y,m-1,1), pmLast=new Date(y,m,0).getDate();
   const upto = isThisMonth ? Math.min(todayD,pmLast) : pmLast;
@@ -1879,13 +1879,13 @@ function renderBudget(){
   const spentDays=new Set(outs.map(i=>i.date));
   const countTo = isFuture ? 0 : isThisMonth ? todayD : lastDay;
   let noSpend=0; for(let d=1; d<=countTo; d++) if(!spentDays.has(dk(y,m+1,d))) noSpend++;
-  const leftSub = !budget ? '눌러서 한 달 예산 입력'
-    : left<0 ? `예산 ${won(budget)} · ${won(-left)}원 넘음`
-    : isThisMonth ? `예산 ${won(budget)} · 하루 ${won(Math.floor(left/daysLeft))}원` : `예산 ${won(budget)}`;
+  const leftSub = !budget ? '눌러서 한 달 생활비 목표 입력'
+    : left<0 ? `목표 ${won(budget)} · ${won(-left)}원 넘음`
+    : isThisMonth ? `목표 ${won(budget)} · 하루 ${won(Math.floor(left/daysLeft))}원` : `목표 ${won(budget)}`;
   document.getElementById('bgSummary').innerHTML=`
     <div class="bg-tile"><div class="k">${m+1}월 쓴 돈</div><div class="v c-out">${won(outSum)}</div><div class="s">${cmp}</div></div>
     <div class="bg-tile"><div class="k">생활비 <span style="font-weight:400;color:var(--text-dim)">고정비 뺌</span></div><div class="v">${won(outSum-fixedSum)}</div><div class="s">고정비 ${won(fixedSum)} 따로</div></div>
-    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 예산 정하기"><div class="k">남은 예산 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div>
+    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 생활비 목표 정하기"><div class="k">생활비 목표까지 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div>
       ${budget?`<div class="bg-bar"><i class="${pct>=90?'warn':''}" style="width:${pct}%"></i></div>`:''}<div class="s">${leftSub}</div></div>
     <div class="bg-tile"><div class="k">무지출 날</div><div class="v c-in">${countTo?noSpend+'일':'—'}</div><div class="s">${countTo?`${countTo}일 가운데`:'아직 지나지 않은 달'}</div></div>`;
 
@@ -1924,8 +1924,11 @@ function renderBgDay(){
   const o=list.filter(i=>i.type!=='in').reduce((a,i)=>a+(i.amount||0),0);
   const n=list.filter(i=>i.type==='in').reduce((a,i)=>a+(i.amount||0),0);
   document.getElementById('bgDaySum').innerHTML = (o?`<span class="c-out">${won(o)}원 씀</span>`:'') + (o&&n?' · ':'') + (n?`<span class="c-in">+${won(n)}원</span>`:'');
+  if(window.bgMoreDay!==key) window.bgMoreDay=null;
+  const LIM=5, showAll = window.bgMoreDay===key || list.length<=LIM+1;
+  const shownList = showAll ? list : list.slice(0,LIM);
   document.getElementById('bgDayList').innerHTML = !list.length ? `<div class="bg-empty">이 날 적은 내역이 없어요</div>` :
-    list.map(it=>{
+    shownList.map(it=>{
       const mb=memberById(it.who);
       return `<div class="bg-item ${it.id===window.bgEditId?'on':''}" onclick="bgEdit('${it.id}')" title="눌러서 고치기">
         <span class="dot" style="background:${mb?mb.color:'#5f6878'}" title="${mb?esc(mb.name):''}"></span>
@@ -1933,7 +1936,8 @@ function renderBgDay(){
         <span class="memo">${esc(it.memo||'')}</span>
         <span class="amt ${it.type==='in'?'c-in':'c-out'}">${it.type==='in'?'+':''}${won(it.amount)}</span>
         <button class="del" onclick="event.stopPropagation();bgDelete('${it.id}')" title="지우기">✕</button>
-      </div>`; }).join('');
+      </div>`; }).join('')
+    + (showAll ? '' : `<div class="bg-empty" style="cursor:pointer;color:var(--accent)" onclick="bgShowMoreDay('${key}')">+ ${list.length-LIM}건 더 보기</div>`);
   bgRenderForm();
 }
 function bgRenderForm(){
@@ -1948,6 +1952,7 @@ function bgRenderForm(){
   const subList = subs.includes(window.bgSub)||!window.bgSub ? subs : subs.concat([window.bgSub]);
   document.getElementById('bgSubs').innerHTML = subList.length ? subList.map((x,i)=>`<span class="bg-sub ${x===window.bgSub?'on':''}" onclick="bgPickSub(${i})">${esc(x)}</span>`).join('') : '';
   document.getElementById('bgSubs').style.display = subList.length ? '' : 'none';
+  document.getElementById('bgTypeSw').style.display = window.bgType==='in' ? '' : 'none';
   document.getElementById('bgForm').classList.toggle('editing', !!window.bgEditId);
   document.getElementById('bgSaveBtn').textContent = window.bgEditId ? '고치기' : '적기';
   document.getElementById('bgCancelBtn').style.display = window.bgEditId ? '' : 'none';
@@ -2039,6 +2044,7 @@ function renderBgTrend(){
 }
 window.bgGoMonth = function(yy,mm){ window.calDate=new Date(yy,mm,1); renderCalendar(); };
 
+window.bgShowMoreDay = function(key){ window.bgMoreDay=key; renderBgDay(); };
 window.bgSelectDate = function(key){
   window.selectedDate=key;
   const [y,m]=key.split('-').map(Number);
@@ -2105,6 +2111,7 @@ window.bgEdit = function(id){
 };
 window.bgCancelEdit = function(){
   window.bgEditId=null;
+  if(window.bgType==='in'){ window.bgType='out'; window.bgCat=bgCats('out')[0].name; window.bgSub=''; }
   document.getElementById('bgAmt').value=''; document.getElementById('bgMemo').value='';
   renderBgDay();
 };
@@ -2116,10 +2123,10 @@ window.bgDelete = async function(id){
 };
 window.bgSetBudget = async function(){
   const cur=bgBudget();
-  const v=prompt('한 달 예산(원)을 입력하세요.\n매달 같은 금액으로 계산해요. 0을 넣으면 예산 표시를 끕니다.', cur?String(cur):'');
+  const v=prompt('한 달 생활비 목표(원)를 입력하세요.\n고정비를 뺀 돈으로 계산하고, 매달 같은 금액이에요. 0을 넣으면 표시를 끕니다.', cur?String(cur):'');
   if(v===null) return;
   const n=Number(String(v).replace(/[^0-9]/g,''))||0;
-  try{ await setDoc(doc(db,CFG_COL,'budget'), {monthly:n, updatedAt:serverTimestamp()}, {merge:true}); toast(n?`이달 예산 ${won(n)}원`:'예산 표시를 껐어요'); }
+  try{ await setDoc(doc(db,CFG_COL,'budget'), {monthly:n, updatedAt:serverTimestamp()}, {merge:true}); toast(n?`생활비 목표 ${won(n)}원`:'목표 표시를 껐어요'); }
   catch(e){ toast('저장 실패: '+e.message, true); }
 };
 // ── 가계부 분류 고치기 (카테고리 > 세부분류, 지출·수입 따로) ──

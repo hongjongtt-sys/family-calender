@@ -1866,6 +1866,12 @@ function renderBudget(){
   const todayD=Number(today.slice(8));
   const daysLeft = isThisMonth ? lastDay-todayD+1 : 0;
   const living=outSum-fixedSum, left=budget-living;
+  // 평소: 이 달 앞 3개월 가운데 기록이 있는 달의 생활비 평균 (이번 달이면 같은 날짜까지)
+  const usualArr=[];
+  for(let k=1;k<=3;k++){ const d=new Date(y,m-k,1); const it=bgMonthItems(d.getFullYear(),d.getMonth()).filter(i=>i.type!=='in');
+    if(!it.length) continue; const lim=isThisMonth?todayD:31;
+    usualArr.push(it.filter(i=>!bgIsFixed(i.cat)&&Number((i.date||'').slice(8))<=lim).reduce((a,i)=>a+(i.amount||0),0)); }
+  const usual = usualArr.length ? Math.round(usualArr.reduce((a,b)=>a+b,0)/usualArr.length) : 0;
   const pct = budget ? Math.min(100, Math.round(living/budget*100)) : 0;
   // 지난달 같은 날짜까지와 비교 (이번 달이면 오늘 날짜까지, 지난 달이면 한 달 전체)
   const pm=new Date(y,m-1,1), pmLast=new Date(y,m,0).getDate();
@@ -1885,8 +1891,7 @@ function renderBudget(){
   document.getElementById('bgSummary').innerHTML=`
     <div class="bg-tile"><div class="k">${m+1}월 쓴 돈</div><div class="v c-out">${won(outSum)}</div><div class="s">${cmp}</div></div>
     <div class="bg-tile"><div class="k">생활비 <span style="font-weight:400;color:var(--text-dim)">고정비 뺌</span></div><div class="v">${won(outSum-fixedSum)}</div><div class="s">고정비 ${won(fixedSum)} 따로</div></div>
-    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 생활비 목표 정하기"><div class="k">생활비 목표까지 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div>
-      ${budget?`<div class="bg-bar"><i class="${pct>=90?'warn':''}" style="width:${pct}%"></i></div>`:''}<div class="s">${leftSub}</div></div>
+    <div class="bg-tile" title="최근 3개월(기록이 있는 달) 생활비 평균과 비교"><div class="k">평소와 비교 <span style="font-weight:400;color:var(--text-dim)">생활비</span></div>${usual?`<div class="v ${living>usual?'c-out':'c-in'}" style="${living>usual*1.1?'color:#ff8a9a':''}">${living>=usual?'+':'−'}${Math.round(Math.abs(living-usual)/usual*100)}%</div><div class="s">평소 ${isThisMonth?'이맘때':'한 달'} ${won(usual)}원</div>`:'<div class="v">—</div><div class="s">지난 달 기록이 쌓이면 보여요</div>'}</div>
     <div class="bg-tile"><div class="k">무지출 날</div><div class="v c-in">${countTo?noSpend+'일':'—'}</div><div class="s">${countTo?`${countTo}일 가운데`:'아직 지나지 않은 달'}</div></div>`;
 
   // 달력: 날마다 지출(주황)·수입(민트) 합계

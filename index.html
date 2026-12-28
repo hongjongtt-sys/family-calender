@@ -372,10 +372,44 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
 .bg-cnt{position:absolute;left:5px;bottom:4px;font-size:9.5px;color:var(--text-dim)}
 
 /* 아래 칸 */
-.bg-cols{display:grid;grid-template-columns:1.1fr 1fr;grid-template-areas:"day cat" "shop cat";gap:16px;margin-top:18px;align-items:start}
-#bgDayPanel{grid-area:day}#bgCatPanel{grid-area:cat}#bgShopPanel{grid-area:shop}
+.bg-cols{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.bg-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 #bgDayTitle{white-space:nowrap}
 .bg-cols .panel{margin-top:0}
+.bg-cmp{font-weight:700}.bg-cmp.up{color:#ff8a9a}.bg-cmp.down{color:#5fe0b0}
+.bg-grid .nospend{position:absolute;right:4px;bottom:4px;font-size:9.5px;font-weight:700;color:#5fe0b0;opacity:.85}
+.bg-fixtag{font-size:9.5px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text-dim);margin-left:5px;vertical-align:1px}
+.bg-catrow .lim{font-size:10.5px;margin-top:3px;color:var(--text-muted)}
+.bg-catrow .lim.over{color:#ff8a9a;font-weight:600}
+.bg-catrow .bar i.over{background:linear-gradient(90deg,#ffb86b,#ff6b81)!important}
+.bg-catrow .top .cmp{font-size:10.5px;margin-right:6px;font-weight:600}
+.bg-tr-h{font-size:11.5px;font-weight:700;color:var(--text-muted);margin:2px 0 8px}
+.bg-months{display:flex;align-items:flex-end;gap:8px;height:130px;padding:0 2px 0;margin-bottom:16px}
+.bg-mon{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;cursor:pointer}
+.bg-mon .amt{font-size:10px;color:var(--text-muted);margin-bottom:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bg-mon .stk{width:70%;max-width:34px;display:flex;flex-direction:column-reverse;border-radius:5px 5px 2px 2px;overflow:hidden;min-height:2px}
+.bg-mon .stk .f{background:#8a94a6}.bg-mon .stk .l{background:linear-gradient(180deg,#ffc98c,#ff9f5a)}
+.bg-mon .lb{font-size:10.5px;color:var(--text-dim);margin-top:4px}
+.bg-mon.cur .lb{color:var(--text);font-weight:700}
+.bg-mon.cur .stk{box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.bg-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.bg-wk div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--text-dim)}
+.bg-wk .b{width:100%;height:56px;display:flex;align-items:flex-end;justify-content:center}
+.bg-wk .b i{width:62%;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#ffc98c,#ff9f5a);min-height:2px}
+.bg-wk .top i{background:linear-gradient(180deg,#ff9aa8,#ff6b81)}
+.bg-wk .v{font-size:9.5px;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.bg-top{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--border);font-size:12.5px}
+.bg-top:last-child{border-bottom:none}
+.bg-top .n{width:18px;height:18px;border-radius:50%;background:rgba(255,184,107,.16);color:#ffc98c;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bg-top .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-top .c{color:var(--text-dim);font-size:11px;white-space:nowrap}
+.bg-top b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg-tr-note{font-size:11px;color:var(--text-dim);margin-top:-8px;margin-bottom:12px}
+.bg-cm-opts{display:flex;align-items:center;gap:10px;margin:7px 0 0 16px;font-size:11.5px;color:var(--text-muted);flex-wrap:wrap}
+.bg-cm-opts label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.bg-cm-opts input[type=checkbox]{accent-color:#8b6cff;width:14px;height:14px}
+.bg-cm-lim{width:120px;padding:4px 9px;border-radius:7px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font:12px 'Pretendard',sans-serif;text-align:right;outline:none}
+.bg-cm-lim:focus{border-color:var(--accent)}
 .bg-type{display:inline-flex;padding:3px;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid var(--border);margin-bottom:8px}
 .bg-type button{padding:5px 16px;border:none;border-radius:7px;background:none;color:var(--text-muted);font:600 12.5px 'Pretendard',sans-serif;cursor:pointer}
 .bg-type button.on[data-t=out]{background:rgba(255,184,107,.2);color:#ffc98c}
@@ -446,7 +480,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
 
 @media (max-width:860px){ #schedView .two-col{grid-template-columns:1fr} .bg-sum{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:640px){
-  .bg-cols{grid-template-columns:1fr;grid-template-areas:"day" "shop" "cat"}
+  .bg-cols{grid-template-columns:1fr}
   .view-tabs{width:100%}
   .vt-btn{flex:1;justify-content:center}
   .bg-grid .cal-cell{min-height:58px;padding:4px 2px}
@@ -513,7 +547,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
       <input type="date" id="jumpDatePicker" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none" onchange="jumpToDate(this.value)">
     </div>
     <button class="btn btn-primary sched-only" onclick="openEventModal(window.selectedDate)">+ 일정 추가</button>
-    <button class="btn btn-primary budget-only" onclick="bgQuickAdd()">+ 지출·수입 적기</button>
+    <button class="btn btn-primary budget-only" onclick="bgQuickAdd()">+ 지출 적기</button>
   </div>
 
   <div class="app-grid">
@@ -554,6 +588,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
       <div class="cal-scroll-wrap"><div class="cal-grid bg-grid" id="bgGrid"></div></div>
 
       <div class="bg-cols">
+       <div class="bg-col">
         <div class="panel" id="bgDayPanel">
           <div class="panel-head">
             <div class="panel-title" style="font-size:17px" id="bgDayTitle">오늘</div>
@@ -580,15 +615,6 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
             <div id="bgDayList"></div>
           </div>
         </div>
-
-        <div class="panel" id="bgCatPanel">
-          <div class="panel-head">
-            <div class="panel-title" style="font-size:17px">📊 분류별 지출</div>
-            <span id="bgCatMonth" style="font-size:12px;color:var(--text-muted)"></span>
-          </div>
-          <div class="panel-body" id="bgCatBody"></div>
-        </div>
-
         <div class="panel" id="bgShopPanel">
           <div class="panel-head">
             <div class="panel-title" style="font-size:17px">🛒 사야 하는 것</div>
@@ -603,6 +629,25 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
             <div class="bg-hint">샀으면 ₩ 를 눌러 가계부에 바로 적을 수 있어요</div>
           </div>
         </div>
+        <div class="panel" id="bgTrendPanel">
+          <div class="panel-head">
+            <div class="panel-title" style="font-size:17px">📈 소비 흐름</div>
+            <span style="font-size:11px;color:var(--text-dim)">고정비 회색 · 생활비 주황</span>
+          </div>
+          <div class="panel-body" id="bgTrendBody"></div>
+        </div>
+       </div>
+       <div class="bg-col">
+        <div class="panel" id="bgCatPanel">
+          <div class="panel-head">
+            <div class="panel-title" style="font-size:17px">📊 분류별 지출</div>
+            <span id="bgCatMonth" style="font-size:12px;color:var(--text-muted)"></span>
+          </div>
+          <div class="panel-body" id="bgCatBody"></div>
+        </div>
+       </div>
+
+
       </div>
      </div>
     </div>
@@ -872,7 +917,7 @@ body.has-bg .bg-tile{background:rgba(14,17,26,var(--glass,.6))}
       <button class="modal-close" onclick="bgCloseCatModal()">✕</button>
     </div>
     <div class="bg-type" id="bgCmType"><button data-t="out" onclick="bgCmSetType('out')">지출</button><button data-t="in" onclick="bgCmSetType('in')">수입</button></div>
-    <div class="bg-cm-note">카테고리 이름은 칸에서 바로 고치고, 세부분류는 눌러서 이름을 바꿔요. 이름을 바꾸면 이미 적은 내역도 새 이름으로 바뀌어요. 지운 분류로 적은 내역은 그대로 남아요.</div>
+    <div class="bg-cm-note">카테고리 이름은 칸에서 바로 고치고, 세부분류는 눌러서 이름을 바꿔요. '고정비'에 체크한 분류는 생활비와 소비 흐름에서 따로 봐요. 이름을 바꾸면 이미 적은 내역도 새 이름으로 바뀌어요. 지운 분류로 적은 내역은 그대로 남아요.</div>
     <div id="bgCmList"></div>
     <div class="bg-row" style="margin-top:10px">
       <input class="form-input" id="bgCmNew" placeholder="새 카테고리 이름" onkeydown="if(event.key==='Enter')bgCmAddCat()">
@@ -1779,11 +1824,13 @@ window.clearCheckedShop = async function(){
 
 // ── 가계부 ───────────────────────────────────────────
 const BG_DEFAULT = {
-  out:[['식비',['점심','간식','배달']],['장보기',['마트','온라인','시장']],['외식·카페',['외식','카페']],['생활용품',[]],['육아',['기저귀·분유','옷','장난감','어린이집']],['교통·차',['주유','주차','대중교통','정비']],['의료',['병원','약국']],['교육',[]],['문화·여가',[]],['경조사·선물',[]],['고정비',['관리비','통신비','보험','구독']],['기타',[]]].map(([name,subs])=>({name,subs})),
+  out:[['식비',['점심','간식','배달']],['장보기',['마트','온라인','시장']],['외식·카페',['외식','카페']],['생활용품',[]],['육아',['기저귀·분유','옷','장난감','어린이집']],['교통·차',['주유','주차','대중교통','정비']],['의료',['병원','약국']],['교육',[]],['문화·여가',[]],['경조사·선물',[]],['고정비',['관리비','통신비','보험','구독']],['기타',[]]].map(([name,subs])=>({name,subs,fixed:name==='고정비'})),
   in:[['월급',[]],['부수입',[]],['용돈·선물',[]],['환급',[]],['기타',[]]].map(([name,subs])=>({name,subs}))
 };
 // 우리 집 분류(familyConfig/budget.cats)가 있으면 그것, 없으면 기본 분류
 function bgCats(t){ const b=window.familyConfig.budget; const c=b&&b.cats&&b.cats[t]; return (Array.isArray(c)&&c.length)?c:BG_DEFAULT[t]; }
+function bgCatInfo(name){ return bgCats('out').find(c=>c.name===name)||null; }
+function bgIsFixed(name){ const c=bgCatInfo(name); return !!(c&&c.fixed); }
 function bgCatColor(name){ const i=bgCats('out').findIndex(c=>c.name===name); return i<0?'#8a94a6':BG_COLORS[i%BG_COLORS.length]; }
 window.bgSub='';
 const BG_COLORS=['#ffb86b','#6f9dff','#ff8fb1','#5fe0b0','#b69cff','#56c8e8','#ff6b81','#9ad466','#ffd166','#f49b6c','#8a94a6','#c0c7d4'];
@@ -1809,24 +1856,38 @@ function renderBudget(){
   const y=window.calDate.getFullYear(), m=window.calDate.getMonth();
   const items=bgMonthItems(y,m);
   const outs=items.filter(i=>i.type!=='in');
-  const inSum=items.filter(i=>i.type==='in').reduce((a,i)=>a+(i.amount||0),0);
   const outSum=outs.reduce((a,i)=>a+(i.amount||0),0);
+  const fixedSum=outs.filter(i=>bgIsFixed(i.cat)).reduce((a,i)=>a+(i.amount||0),0);
   const budget=bgBudget();
   const left=budget-outSum;
   const today=getTodayStr();
   const isThisMonth = today.startsWith(`${y}-${pad2(m+1)}-`);
+  const isFuture = `${y}-${pad2(m+1)}` > today.slice(0,7);
   const lastDay=new Date(y,m+1,0).getDate();
-  const daysLeft = isThisMonth ? lastDay-Number(today.slice(8))+1 : 0;
+  const todayD=Number(today.slice(8));
+  const daysLeft = isThisMonth ? lastDay-todayD+1 : 0;
   const pct = budget ? Math.min(100, Math.round(outSum/budget*100)) : 0;
-  const leftSub = !budget ? '예산을 정하면 보여요'
-    : left<0 ? `${won(-left)}원 넘었어요`
-    : isThisMonth ? `남은 ${daysLeft}일, 하루 ${won(Math.floor(left/daysLeft))}원` : `${m+1}월 남은 예산`;
+  // 지난달 같은 날짜까지와 비교 (이번 달이면 오늘 날짜까지, 지난 달이면 한 달 전체)
+  const pm=new Date(y,m-1,1), pmLast=new Date(y,m,0).getDate();
+  const upto = isThisMonth ? Math.min(todayD,pmLast) : pmLast;
+  const prevOut=bgMonthItems(pm.getFullYear(),pm.getMonth()).filter(i=>i.type!=='in'&&Number((i.date||'').slice(8))<=upto).reduce((a,i)=>a+(i.amount||0),0);
+  let cmp='';
+  if(prevOut>0){ const d=outSum-prevOut, r=Math.round(Math.abs(d)/prevOut*100);
+    cmp = d===0 ? '지난달과 같아요' : `지난달${isThisMonth?' 같은 날까지':''}보다 <span class="bg-cmp ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${r}%</span>`; }
+  else cmp=`${m+1}월 지출 ${outs.length}건`;
+  // 무지출 날: 지난 날 가운데 지출이 하나도 없는 날
+  const spentDays=new Set(outs.map(i=>i.date));
+  const countTo = isFuture ? 0 : isThisMonth ? todayD : lastDay;
+  let noSpend=0; for(let d=1; d<=countTo; d++) if(!spentDays.has(dk(y,m+1,d))) noSpend++;
+  const leftSub = !budget ? '눌러서 한 달 예산 입력'
+    : left<0 ? `예산 ${won(budget)} · ${won(-left)}원 넘음`
+    : isThisMonth ? `예산 ${won(budget)} · 하루 ${won(Math.floor(left/daysLeft))}원` : `예산 ${won(budget)}`;
   document.getElementById('bgSummary').innerHTML=`
-    <div class="bg-tile"><div class="k">들어온 돈</div><div class="v c-in">${won(inSum)}</div><div class="s">${m+1}월 수입</div></div>
-    <div class="bg-tile"><div class="k">쓴 돈</div><div class="v c-out">${won(outSum)}</div><div class="s">${m+1}월 지출 ${outs.length}건</div></div>
-    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 예산 정하기"><div class="k">이달 예산 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v">${budget?won(budget):'—'}</div>
-      ${budget?`<div class="bg-bar"><i class="${pct>=90?'warn':''}" style="width:${pct}%"></i></div><div class="s">${pct}% 썼어요</div>`:'<div class="s">눌러서 한 달 예산 입력</div>'}</div>
-    <div class="bg-tile"><div class="k">남은 돈</div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div><div class="s">${leftSub}</div></div>`;
+    <div class="bg-tile"><div class="k">${m+1}월 쓴 돈</div><div class="v c-out">${won(outSum)}</div><div class="s">${cmp}</div></div>
+    <div class="bg-tile"><div class="k">생활비 <span style="font-weight:400;color:var(--text-dim)">고정비 뺌</span></div><div class="v">${won(outSum-fixedSum)}</div><div class="s">고정비 ${won(fixedSum)} 따로</div></div>
+    <div class="bg-tile clickable" onclick="bgSetBudget()" title="한 달 예산 정하기"><div class="k">남은 예산 <span class="bg-edit">${budget?'바꾸기':'정하기'}</span></div><div class="v" style="${left<0?'color:var(--high)':''}">${budget?won(left):'—'}</div>
+      ${budget?`<div class="bg-bar"><i class="${pct>=90?'warn':''}" style="width:${pct}%"></i></div>`:''}<div class="s">${leftSub}</div></div>
+    <div class="bg-tile"><div class="k">무지출 날</div><div class="v c-in">${countTo?noSpend+'일':'—'}</div><div class="s">${countTo?`${countTo}일 가운데`:'아직 지나지 않은 달'}</div></div>`;
 
   // 달력: 날마다 지출(주황)·수입(민트) 합계
   const byDay={};
@@ -1844,13 +1905,14 @@ function renderBudget(){
       ${b&&b.in?`<span class="bg-amt-in">+${wonShort(b.in)}</span>`:''}
       ${b&&b.out?`<span class="bg-amt-out">${wonShort(b.out)}</span>`:''}
       ${b&&b.n>1?`<span class="bg-cnt">${b.n}건</span>`:''}
+      ${outs.length && d<=countTo && !spentDays.has(key) ? `<span class="nospend" title="무지출 날">무지출</span>`:''}
     </div>`;
   }
   const rem=(first.getDay()+lastDay)%7;
   if(rem>0) for(let d=1;d<=7-rem;d++) html+=`<div class="cal-cell other"><div class="cal-date">${d}</div></div>`;
   document.getElementById('bgGrid').innerHTML=html;
 
-  renderBgDay(); renderBgCats(items, outSum);
+  renderBgDay(); renderBgCats(items, outSum); renderBgTrend();
 }
 
 function renderBgDay(){
@@ -1909,6 +1971,10 @@ function renderBgCats(items, outSum){
   const el=document.getElementById('bgCatBody');
   if(!rows.length){ el.innerHTML=`<div class="bg-empty">${m+1}월 지출이 아직 없어요</div>`; return; }
   const max=rows[0][1];
+  const pm=new Date(window.calDate.getFullYear(),m-1,1), prevSums={};
+  const isThis = getTodayStr().slice(0,7)===`${window.calDate.getFullYear()}-${pad2(m+1)}`;
+  const tD=Number(getTodayStr().slice(8));
+  bgMonthItems(pm.getFullYear(),pm.getMonth()).filter(i=>i.type!=='in'&&(!isThis||Number((i.date||'').slice(8))<=tD)).forEach(i=>{ const c=i.cat||'기타'; prevSums[c]=(prevSums[c]||0)+(i.amount||0); });
   // 원형(도넛) 그래프: 분류마다 한 조각, 가운데 이달 지출 합계
   const R=54, C=2*Math.PI*R; let acc=0;
   const segs=rows.map(([c,v])=>{ const len=v/outSum*C; const gap=rows.length>1?Math.min(1.5,len*.3):0;
@@ -1923,9 +1989,55 @@ function renderBgCats(items, outSum){
     const col=bgCatColor(c);
     const ss=Object.entries(subSums[c]||{}).sort((a,b)=>b[1]-a[1]);
     const subLine = (ss.length>1 || (ss.length===1 && ss[0][0]!=='세부 없음')) ? `<div class="sub">${ss.map(([n,a])=>`${esc(n)} ${won(a)}`).join(' · ')}</div>` : '';
-    return `<div class="bg-catrow"><div class="top"><span>${esc(c)}<span class="p">${Math.round(v/outSum*100)}%</span></span><b>${won(v)}</b></div>
-      <div class="bar"><i style="width:${Math.max(3,v/max*100)}%;background:${col}"></i></div>${subLine}</div>`; }).join('');
+    const info=bgCatInfo(c), lim=info&&info.limit?Number(info.limit):0, over=lim&&v>lim;
+    const pv=prevSums[c]||0, dv=v-pv;
+    const cmpTxt = !pv ? '' : dv===0 ? '' : `<span class="cmp bg-cmp ${dv>0?'up':'down'}" title="지난달 ${won(pv)}원">${dv>0?'▲':'▼'}${wonShort(Math.abs(dv))}</span>`;
+    const limLine = lim ? `<div class="lim ${over?'over':''}">한도 ${won(lim)} · ${over?`${won(v-lim)}원 넘었어요`:`${won(lim-v)}원 남음`}</div>` : '';
+    return `<div class="bg-catrow"><div class="top"><span>${esc(c)}${info&&info.fixed?'<span class="bg-fixtag">고정</span>':''}<span class="p">${Math.round(v/outSum*100)}%</span></span><span>${cmpTxt}<b>${won(v)}</b></span></div>
+      <div class="bar"><i class="${over?'over':''}" style="width:${Math.max(3,(lim?Math.min(1,v/lim):v/max)*100)}%;background:${col}"></i></div>${limLine}${subLine}</div>`; }).join('')
+    + `<div class="bg-tr-note" style="margin:10px 0 0">▲▼는 같은 분류를 지난달${isThis?' 같은 날까지':''}와 비교한 금액이에요. 한도는 '✎ 분류 고치기'에서 정해요.</div>`;
 }
+
+// 소비 흐름: 6개월 지출(고정비·생활비), 요일별 하루 평균(생활비, 최근 3개월), 자주 쓴 곳(이달)
+function renderBgTrend(){
+  const el=document.getElementById('bgTrendBody'); if(!el) return;
+  const y=window.calDate.getFullYear(), m=window.calDate.getMonth();
+  const today=getTodayStr();
+  const months=[];
+  for(let k=5;k>=0;k--){
+    const d=new Date(y,m-k,1); const it=bgMonthItems(d.getFullYear(),d.getMonth()).filter(i=>i.type!=='in');
+    const f=it.filter(i=>bgIsFixed(i.cat)).reduce((a,i)=>a+(i.amount||0),0);
+    const t=it.reduce((a,i)=>a+(i.amount||0),0);
+    months.push({y:d.getFullYear(), m:d.getMonth(), f, l:t-f, t});
+  }
+  const mx=Math.max(1,...months.map(o=>o.t));
+  const H=92;
+  const monHtml=months.map((o,k)=>`<div class="bg-mon ${k===5?'cur':''}" onclick="bgGoMonth(${o.y},${o.m})" title="${o.m+1}월 고정비 ${won(o.f)} · 생활비 ${won(o.l)}">
+      <span class="amt">${o.t?(o.t>=10000?Math.round(o.t/10000)+'만':won(o.t)):''}</span>
+      <div class="stk" style="height:${Math.round(o.t/mx*H)}px">${o.f?`<div class="f" style="flex:${o.f}"></div>`:''}${o.l?`<div class="l" style="flex:${o.l}"></div>`:''}</div>
+      <span class="lb">${o.m+1}월</span></div>`).join('');
+  // 요일별: 최근 3개월(보는 달 포함) 동안 지난 날만 세어 생활비 하루 평균
+  const start=new Date(y,m-2,1), endMonthLast=new Date(y,m+1,0);
+  const tdt=new Date(today+'T00:00:00'); const end = endMonthLast<tdt ? endMonthLast : tdt;
+  const sum=[0,0,0,0,0,0,0], cnt=[0,0,0,0,0,0,0];
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)) cnt[d.getDay()]++;
+  const sKey=dk(start.getFullYear(),start.getMonth()+1,1), eKey=dk(end.getFullYear(),end.getMonth()+1,end.getDate());
+  window.budgetItems.forEach(i=>{ if(i.type==='in'||bgIsFixed(i.cat)||!i.date||i.date<sKey||i.date>eKey) return;
+    const [a,b,c]=i.date.split('-').map(Number); sum[new Date(a,b-1,c).getDay()]+=i.amount||0; });
+  const avg=sum.map((v,k)=>cnt[k]?v/cnt[k]:0); const amx=Math.max(1,...avg); const top=avg.indexOf(Math.max(...avg));
+  const wkHtml='일월화수목금토'.split('').map((w,k)=>`<div class="${k===top&&avg[k]>0?'top':''}"><span class="b"><i style="height:${Math.round(avg[k]/amx*100)}%"></i></span><span class="v">${avg[k]?wonShort(Math.round(avg[k]/100)*100):'0'}</span><span>${w}</span></div>`).join('');
+  // 자주 쓴 곳: 이달 생활비를 내용(없으면 세부분류·분류)으로 묶어 횟수 많은 순
+  const g={};
+  bgMonthItems(y,m).filter(i=>i.type!=='in'&&!bgIsFixed(i.cat)).forEach(i=>{
+    const k=(i.memo||'').trim()||i.sub||i.cat||'기타'; (g[k]||(g[k]={n:0,v:0,cat:i.cat})); g[k].n++; g[k].v+=i.amount||0; });
+  const tops=Object.entries(g).sort((a,b)=>b[1].n-a[1].n||b[1].v-a[1].v).slice(0,5);
+  const topHtml = tops.length ? tops.map(([k,o],n)=>`<div class="bg-top"><span class="n">${n+1}</span><span class="nm">${esc(k)}</span><span class="c">${o.n}번</span><b>${won(o.v)}</b></div>`).join('')
+    : `<div class="bg-empty">${m+1}월 생활비 내역이 아직 없어요</div>`;
+  el.innerHTML=`<div class="bg-tr-h">6개월 지출</div><div class="bg-months">${monHtml}</div>
+    <div class="bg-tr-h">요일별 하루 평균 <span style="font-weight:400;color:var(--text-dim)">생활비, 최근 3개월</span></div><div class="bg-wk">${wkHtml}</div>
+    <div class="bg-tr-h">자주 쓴 곳 <span style="font-weight:400;color:var(--text-dim)">${m+1}월, 고정비 빼고</span></div>${topHtml}`;
+}
+window.bgGoMonth = function(yy,mm){ window.calDate=new Date(yy,mm,1); renderCalendar(); };
 
 window.bgSelectDate = function(key){
   window.selectedDate=key;
@@ -2012,7 +2124,7 @@ window.bgSetBudget = async function(){
 };
 // ── 가계부 분류 고치기 (카테고리 > 세부분류, 지출·수입 따로) ──
 window.bgCm=null; window.bgCmType='out';
-function bgCmCopy(list){ return list.map(c=>({name:c.name, orig:c.name, subs:(c.subs||[]).map(s=>({name:s, orig:s}))})); }
+function bgCmCopy(list){ return list.map(c=>({name:c.name, orig:c.name, fixed:!!c.fixed, limit:Number(c.limit)||0, subs:(c.subs||[]).map(s=>({name:s, orig:s}))})); }
 window.bgOpenCatModal = function(){
   window.bgCm={out:bgCmCopy(bgCats('out')), in:bgCmCopy(bgCats('in'))};
   window.bgCmType=window.bgType; bgCmRender();
@@ -2036,6 +2148,10 @@ function bgCmRender(){
         ${c.subs.map((s,j)=>`<span class="bg-cm-sub"><span onclick="bgCmRenameSub(${i},${j})" title="눌러서 이름 바꾸기">${esc(s.name)}</span><b onclick="bgCmDelSub(${i},${j})" title="지우기">✕</b></span>`).join('')}
         <input class="bg-cm-subin" placeholder="+ 세부분류" onkeydown="if(event.key==='Enter'){event.preventDefault();bgCmAddSub(${i},this)}" onblur="if(this.value.trim())bgCmAddSub(${i},this)">
       </div>
+      ${t==='out'?`<div class="bg-cm-opts">
+        <label title="관리비·보험처럼 매달 빠지는 돈. 생활비·소비 흐름에서 따로 봐요"><input type="checkbox" ${c.fixed?'checked':''} onchange="bgCmSet(${i},'fixed',this.checked)">고정비</label>
+        <span>한 달 한도 <input class="bg-cm-lim" inputmode="numeric" placeholder="없음" value="${c.limit?won(c.limit):''}" oninput="bgAmtInput(this)" onchange="bgCmSet(${i},'limit',Number(this.value.replace(/[^0-9]/g,''))||0)">원</span>
+      </div>`:''}
     </div>`).join('');
 }
 function bgCmClean(v){ return String(v||'').replace(/\s+/g,' ').trim().slice(0,20); }
@@ -2045,6 +2161,7 @@ window.bgCmRename = function(i,v){
   if(list.some((c,k)=>k!==i&&c.name===n)){ toast('같은 이름이 이미 있어요', true); bgCmRender(); return; }
   list[i].name=n; bgCmRender();
 };
+window.bgCmSet = function(i,k,v){ window.bgCm[window.bgCmType][i][k]=v; };
 window.bgCmMove = function(i,d){ const l=window.bgCm[window.bgCmType]; const j=i+d; if(j<0||j>=l.length) return; [l[i],l[j]]=[l[j],l[i]]; bgCmRender(); };
 window.bgCmDelCat = function(i){
   const l=window.bgCm[window.bgCmType];
@@ -2056,7 +2173,7 @@ window.bgCmAddCat = function(){
   const inp=document.getElementById('bgCmNew'); const n=bgCmClean(inp.value); const l=window.bgCm[window.bgCmType];
   if(!n) return;
   if(l.some(c=>c.name===n)){ toast('같은 이름이 이미 있어요', true); return; }
-  l.push({name:n, orig:null, subs:[]}); inp.value=''; bgCmRender();
+  l.push({name:n, orig:null, fixed:false, limit:0, subs:[]}); inp.value=''; bgCmRender();
   setTimeout(()=>{ const el=document.getElementById('bgCmList'); el.lastElementChild?.scrollIntoView({block:'nearest'}); },30);
 };
 window.bgCmAddSub = function(i,inp){
@@ -2083,7 +2200,7 @@ window.bgCmSave = async function(){
   const cm=window.bgCm; if(!cm) return;
   const cats={}, jobs=[];
   for(const t of ['out','in']){
-    cats[t]=cm[t].map(c=>({name:c.name, subs:c.subs.map(s=>s.name)}));
+    cats[t]=cm[t].map(c=>{ const o={name:c.name, subs:c.subs.map(s=>s.name)}; if(t==='out'){ if(c.fixed) o.fixed=true; if(c.limit>0) o.limit=c.limit; } return o; });
     // 이름을 바꾼 카테고리·세부분류는 이미 적은 내역도 새 이름으로
     const catMap={}, subMap={};
     cm[t].forEach(c=>{
